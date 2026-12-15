@@ -3,7 +3,7 @@ baseUrl: "/"
 enableRobotsTXT: true
 languageCode: en-us
 relativeURLs: false
-title: MIT OpenCourseWare
+title: MIT Learn
 theme: ["course-v3", "base-theme"]
 ignoreErrors: ["error-remote-getjson"]
 outputFormats:
