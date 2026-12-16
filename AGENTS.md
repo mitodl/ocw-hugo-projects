@@ -69,8 +69,11 @@ For changes here:
 
 ## Releases
 
-Merging to `main` changes no environment; environments follow release tags
-(see [Releasing](README.md#releasing)). To add a starter, follow
+Merging to `main` changes no deployed `ocw-studio` environment; those follow
+release tags (see [Releasing](README.md#releasing)). But `ocw-hugo-themes` CI
+and pull request previews build with this repo's `main` immediately, using the
+`ocw-course-v2`, `ocw-course-v3` and `ocw-www` Hugo configs, so a broken
+`config*.yaml` on `main` breaks every `ocw-hugo-themes` PR. To add a starter, follow
 [Adding a starter](README.md#adding-a-starter). Never edit `VERSION` (or the
 version in `pyproject.toml`) by hand, and never create or move a release or
 `production/` tag. The release workflow updates

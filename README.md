@@ -12,13 +12,14 @@ This repo holds configuration only. Layouts, templates and assets are in
 
 ## Layout
 
-Each top-level folder is one starter, and its name is the starter's slug:
+Each top-level folder holds the configuration for one kind of site. For a
+starter, the folder name is the starter's slug:
 
 | Folder          | What it builds                                                                                                     |
 | --------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `ocw-www`       | The OCW home page site (the root website)                                                                          |
 | `ocw-course-v2` | OCW course sites                                                                                                   |
-| `ocw-course-v3` | A second build of every `ocw-course-v2` site with the `course-v3` theme. It is a Hugo configuration, not a starter |
+| `ocw-course-v3` | Not a starter: the Hugo configuration for a second build of `ocw-course-v2` sites with the `course-v3` theme (QA and Production) |
 
 A starter folder can hold three files:
 
@@ -56,8 +57,9 @@ one if it is missing. See the `ocw-hugo-themes` README.
 
 ## What happens when a change is released
 
-Merging to `main` does not change what `ocw-studio` uses in any environment,
-though `ocw-hugo-themes` CI picks it up. A change takes effect when it is
+Merging to `main` does not change what `ocw-studio` uses in any deployed
+environment, though `ocw-hugo-themes` CI and pull request previews pick it up
+straight away, and a local `ocw-studio` follows `main`. A change takes effect when it is
 released (see [Releasing](#releasing)):
 
 - **Editors.** The release tag makes GitHub call the `ocw-studio` starter
@@ -77,7 +79,7 @@ released (see [Releasing](#releasing)):
 - **Site builds.** The site and mass build pipelines clone this repo at the
   newest tag the environment follows, so a changed `config.yaml` or
   `config-offline.yaml` applies to the next build of each site. The online
-  mass build pipelines also watch for a new tag and, when unpaused, start
+  mass build pipelines (other than sync-with-delete ones) also watch for a new tag and, when unpaused, start
   rebuilding and republishing the sites they cover. A site no mass build
   rebuilds shows the change when it is next published.
 
