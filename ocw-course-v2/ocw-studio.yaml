@@ -549,6 +549,13 @@ collections:
         - mrs
         - ms
     fields:
+      - label: Draft
+        name: draft
+        required: true
+        widget: boolean
+        help: Enable this setting to prevent publishing in production
+        default: false
+
       - label: Display name
         name: title
         widget: string
