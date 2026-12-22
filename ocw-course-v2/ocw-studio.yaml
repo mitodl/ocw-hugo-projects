@@ -525,6 +525,54 @@ collections:
           The current status of the external resource
           (e.g., valid, broken, unchecked, check_failed).
 
+  - category: Content
+    name: instructor
+    label: Instructors
+    label_singular: Instructor
+    folder: content/instructors
+    slug: text_id
+    order_field: order
+    shared:
+      starters:
+        - ocw-course-v2
+        - ocw-course-v3
+        - ocw-www
+      published_only: true
+      match_fields:
+        - first_name
+        - last_name
+      ignore_words:
+        - dr
+        - prof
+        - professor
+        - mr
+        - mrs
+        - ms
+    fields:
+      - label: Display name
+        name: title
+        widget: string
+        required: true
+        help: The name as it appears on the course, e.g. "Prof. Ada Lovelace".
+
+      - label: Salutation
+        name: salutation
+        widget: string
+
+      - label: First name
+        name: first_name
+        widget: string
+        required: true
+
+      - label: Middle initial
+        name: middle_initial
+        widget: string
+
+      - label: Last name
+        name: last_name
+        widget: string
+        required: true
+
   - category: Settings
     name: metadata
     label: Metadata
